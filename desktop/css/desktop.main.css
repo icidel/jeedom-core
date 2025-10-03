@@ -5099,3 +5099,43 @@ div.eqLogic-widget.editingMode .panelLink {
     }
 
   }
+
+#div_quickSearch {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  max-width: 90%;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  z-index: 1060;
+  padding: 15px;
+}
+
+#in_quickSearch {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+#ul_quickSearchResults {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+#ul_quickSearchResults li {
+  padding: 10px;
+  cursor: pointer;
+}
+
+#ul_quickSearchResults li:hover {
+  background-color: #f0f0f0;
+}

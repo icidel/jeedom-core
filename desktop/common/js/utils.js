@@ -1533,6 +1533,93 @@ jeedomUtils.closeJeedomMenu = function() {
   }
 }
 
+document.addEventListener('DOMContentLoaded', function () {
+  const quickSearchDiv = document.getElementById('div_quickSearch');
+  const quickSearchInput = document.getElementById('in_quickSearch');
+  const quickSearchResults = document.getElementById('ul_quickSearchResults');
+
+  if (!quickSearchDiv) return;
+
+  let menuItems = [];
+  let fuse;
+
+  function buildMenuTree(element, path) {
+    const items = [];
+    element.querySelectorAll(':scope > li').forEach(li => {
+      const link = li.querySelector('a');
+      if (link) {
+        const text = link.innerText.trim();
+        const href = link.getAttribute('href');
+        const newPath = path ? `${path} > ${text}` : text;
+        items.push({ name: newPath, url: href });
+      }
+      const subMenu = li.querySelector('ul');
+      if (subMenu) {
+        items.push(...buildMenuTree(subMenu, path ? `${path} > ${li.querySelector('a, button').innerText.trim()}` : li.querySelector('a, button').innerText.trim()));
+      }
+    });
+    return items;
+  }
+
+  function initializeSearch() {
+    const menu = document.querySelector('#jeedomMenuBar .nav.navbar-nav');
+    if (menu) {
+      menuItems = buildMenuTree(menu, '');
+      fuse = new Fuse(menuItems, {
+        keys: ['name'],
+        includeScore: true,
+        threshold: 0.4,
+      });
+    }
+  }
+
+  function showQuickSearch() {
+    initializeSearch();
+    quickSearchDiv.style.display = 'block';
+    quickSearchInput.focus();
+    renderResults('');
+  }
+
+  function hideQuickSearch() {
+    quickSearchDiv.style.display = 'none';
+    quickSearchInput.value = '';
+  }
+
+  function renderResults(query) {
+    quickSearchResults.innerHTML = '';
+    const results = query ? fuse.search(query).map(r => r.item) : menuItems;
+    results.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item.name;
+      li.addEventListener('click', () => {
+        if (item.url) {
+          window.location.href = item.url;
+        }
+        hideQuickSearch();
+      });
+      quickSearchResults.appendChild(li);
+    });
+  }
+
+  quickSearchInput.addEventListener('input', (e) => {
+    renderResults(e.target.value);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.key === 'e') {
+      e.preventDefault();
+      if (quickSearchDiv.style.display === 'none') {
+        showQuickSearch();
+      } else {
+        hideQuickSearch();
+      }
+    }
+    if (e.key === 'Escape' && quickSearchDiv.style.display !== 'none') {
+      hideQuickSearch();
+    }
+  });
+});
+
 jeedomUtils.positionEqLogic = function(_id, _preResize, _scenario) {
   var margin = '0px ' + jeedom.theme['widget::margin'] + 'px ' + jeedom.theme['widget::margin'] + 'px 0'
 
