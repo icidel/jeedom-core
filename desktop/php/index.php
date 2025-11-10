@@ -288,6 +288,7 @@ if (config::byKey('core::jqueryless') == 1) $loadJquery = false;
 	}
 	?>
 	<script src="3rdparty/snap.svg/snap.svg-min.js"></script>
+	<script src="3rdparty/fuse/fuse.min.js"></script>
 </head>
 
 <body data-uimode="desktop">
@@ -680,6 +681,11 @@ if (config::byKey('core::jqueryless') == 1) $loadJquery = false;
 	<div id="md_modal"></div>
 	<div id="md_modal2"></div>
 	<div id="md_modal3"></div>
+
+	<div id="div_quickSearch" style="display:none;">
+		<input type="text" id="in_quickSearch" placeholder="Rechercher..." />
+		<ul id="ul_quickSearchResults"></ul>
+	</div>
 
 </body>
 
